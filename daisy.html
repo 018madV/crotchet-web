@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruffle Hat - Gati's Crafty Corner</title>
+    <title>Daisy Crochet Tote Bag - Gati's Crafty Corner</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation Bar (Same as the main page) -->
+    <!-- Navigation Bar -->
     <header>
         <div class="header-container">
             <h1>GATI'S-CRAFTY<span>CORNER.</span></h1>
-            <button id="menu-toggler" class="menu-toggler">
+            <button id="menu-toggler" class="menu-toggler" aria-label="Toggle navigation menu" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-        <nav id="navbar" class="navbar">
+        <nav id="navbar" class="navbar" aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="index.html#about">About</a></li>
@@ -30,27 +30,22 @@
 
     <!-- Product Details Section -->
     <section class="product-details">
-        <div class="product-details-container">
-            <br>
+        <div class="product-details-container product-detail" data-name="Daisy Tote Bag" data-price="700">
             <div class="product-images">
-                <img src="Pictures/10.jpg" alt="Daisy Tote bag">
+                <img src="Pictures/10.jpg" alt="Daisy Crochet Tote Bag" class="product-detail-image">
             </div>
             <div class="product-info">
-                <h2>Daisy Tote bag</h2>
-                <p class="description">The 'Daisy Crochet Tote Bag' is a charming and practical handmade accessory, perfect for adding a touch of elegance to your everyday essentials. This tote bag features a beautiful daisy design, meticulously crafted with attention to detail, showcasing the artistry and care that goes into every stitch. Its durable crochet construction ensures it’s both stylish and functional, making it ideal for carrying books, groceries, or beach essentials. Lightweight and spacious, this tote bag is versatile enough for casual outings or as a statement piece for special occasions. Priced at Ksh700.00, it’s an affordable yet high-quality creation from Gati's Crafty Corner, reflecting the love and dedication poured into every product. Elevate your style while supporting handmade craftsmanship with this timeless accessory.</p> 
-                <br>
-                <br>
-                <br>
-                <button class="btn add-to-cart">Add to Cart</button>
+                <h2>Daisy Crochet Tote Bag</h2>
+                <p class="price"><strong>Ksh700.00</strong></p>
+                <p class="description">The 'Daisy Crochet Tote Bag' is a charming and practical handmade accessory, perfect for adding a touch of elegance to your everyday essentials. This tote bag features a beautiful daisy design, meticulously crafted with attention to detail, showcasing the artistry and care that goes into every stitch. Its durable crochet construction ensures it’s both stylish and functional, making it ideal for carrying books, groceries, or beach essentials. Lightweight and spacious, this tote bag is versatile enough for casual outings or as a statement piece for special occasions. Priced at Ksh700.00, it’s an affordable yet high-quality creation from Gati's Crafty Corner, reflecting the love and dedication poured into every product. Elevate your style while supporting handmade craftsmanship with this timeless accessory.</p>
+                <button type="button" class="btn add-to-cart" data-name="Daisy Tote Bag" data-price="700">Add to Cart</button>
             </div>
         </div>
     </section>
-<br>
-<br>
-<br>
+
     <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Gati's-crafty corner. All Rights Reserved.</p>
+        <p>&copy; 2026 Gati's-crafty corner. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
 </body>
