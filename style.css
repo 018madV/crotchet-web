@@ -39,7 +39,7 @@ h1, h2, h3, p, button, input, select, textarea, a {
     font-family: inherit;
 }
 
-/* Navigation Bar */
+/* Navigation Bar & Header */
 header {
     background-color: var(--bg-yarn);
     padding: 12px 24px;
@@ -67,10 +67,16 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 2px;
     color: var(--text-ink);
+    transition: color 0.3s ease;
 }
 
 h1 span {
     color: var(--accent-rose);
+    transition: color 0.3s ease;
+}
+
+.header-container h1:hover span {
+    color: var(--accent-rose-dark);
 }
 
 .navbar ul {
@@ -90,12 +96,13 @@ h1 span {
     padding: 8px 12px;
     border-radius: 5px;
     white-space: nowrap;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
 }
 
 .navbar ul li a:hover {
     background-color: var(--bg-oat);
     color: var(--accent-rose);
+    transform: translateY(-1px);
 }
 
 .menu-toggler {
@@ -112,6 +119,7 @@ h1 span {
 .menu-toggler:hover {
     color: var(--accent-rose);
     transform: scale(1.1);
+    background: none;
 }
 
 /* Hero Section */
@@ -134,6 +142,11 @@ h1 span {
     inset: 0;
     background: rgba(44, 34, 30, 0.55);
     z-index: 1;
+    transition: background 0.35s ease;
+}
+
+.hero:hover::before {
+    background: rgba(44, 34, 30, 0.48);
 }
 
 .hero-content {
@@ -141,6 +154,11 @@ h1 span {
     z-index: 2;
     max-width: 600px;
     margin: 0 auto;
+    transition: transform 0.35s ease;
+}
+
+.hero:hover .hero-content {
+    transform: translateY(-2px);
 }
 
 .hero h1 {
@@ -169,12 +187,13 @@ h1 span {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hero .btn:hover {
     background-color: var(--text-ink);
     transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 /* About Section */
@@ -187,6 +206,12 @@ h1 span {
     border: 1px solid var(--border-yarn);
     box-shadow: var(--shadow-soft);
     text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#about:hover {
+    border-color: var(--bg-oat);
+    box-shadow: 0 8px 20px rgba(44, 34, 30, 0.09);
 }
 
 .about-container {
@@ -224,24 +249,36 @@ h1 span {
     flex: 1 1 calc(33.333% - 20px);
     min-width: 220px;
     box-shadow: 0 2px 6px rgba(44, 34, 30, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .highlight:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-soft);
+    border-color: var(--accent-rose);
 }
 
 .highlight i {
     font-size: 2rem;
     color: var(--accent-rose);
     margin-bottom: 10px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.highlight:hover i {
+    transform: scale(1.1);
+    color: var(--accent-rose-dark);
 }
 
 .highlight h3 {
     font-size: 1.2rem;
     margin-bottom: 10px;
     color: var(--text-ink);
+    transition: color 0.3s ease;
+}
+
+.highlight:hover h3 {
+    color: var(--accent-rose);
 }
 
 .highlight p {
@@ -280,12 +317,13 @@ h1 span {
     border-radius: 8px;
     padding: 1rem;
     min-width: 0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .product:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-soft);
+    border-color: var(--accent-rose);
 }
 
 .product a {
@@ -301,6 +339,11 @@ h1 span {
     object-fit: cover;
     border-radius: 8px;
     margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.product:hover img {
+    transform: scale(1.03);
 }
 
 .product h3 {
@@ -308,6 +351,11 @@ h1 span {
     color: var(--text-ink);
     margin-bottom: 4px;
     overflow-wrap: break-word;
+    transition: color 0.3s ease;
+}
+
+.product:hover h3 {
+    color: var(--accent-rose);
 }
 
 .product p {
@@ -330,6 +378,12 @@ h1 span {
     gap: 24px;
     align-items: start;
     text-align: left;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-detail:hover {
+    border-color: var(--bg-oat);
+    box-shadow: 0 8px 20px rgba(44, 34, 30, 0.09);
 }
 
 .product-detail > *,
@@ -354,6 +408,12 @@ h1 span {
     height: auto;
     border-radius: 5px;
     object-fit: cover;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-container img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-soft);
 }
 
 /* Style for the product image in the detailed view */
@@ -365,6 +425,12 @@ h1 span {
     max-height: 400px;
     border-radius: 8px;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-detail img:hover,
+.product-detail-image:hover {
+    transform: scale(1.02);
 }
 
 /* Button Styling */
@@ -381,7 +447,7 @@ button {
     cursor: pointer;
     border-radius: 5px;
     max-width: 100%;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product button {
@@ -394,6 +460,8 @@ button {
 button[type="submit"]:hover,
 button:hover {
     background-color: var(--text-ink);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(44, 34, 30, 0.16);
 }
 
 /* Cart Modal */
@@ -418,6 +486,11 @@ button:hover {
     text-align: left;
     position: relative;
     box-shadow: 0 8px 20px rgba(44, 34, 30, 0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+.cart-modal-content:hover {
+    box-shadow: 0 12px 24px rgba(44, 34, 30, 0.25);
 }
 
 .close-cart {
@@ -430,12 +503,14 @@ button:hover {
     color: var(--accent-rose);
     background: none;
     padding: 2px 6px;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, transform 0.25s ease;
 }
 
 .close-cart:hover {
     color: var(--text-ink);
     background: none;
+    transform: scale(1.1);
+    box-shadow: none;
 }
 
 #cart-items {
@@ -452,6 +527,12 @@ button:hover {
     max-width: 640px;
     margin: 2rem auto;
     box-shadow: var(--shadow-soft);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#custom-orders:hover {
+    border-color: var(--bg-oat);
+    box-shadow: 0 8px 20px rgba(44, 34, 30, 0.09);
 }
 
 #custom-orders h2 {
@@ -484,6 +565,11 @@ button:hover {
     color: var(--text-ink);
     font-weight: bold;
     margin-bottom: 0.45rem;
+    transition: color 0.25s ease;
+}
+
+.input-group:hover label {
+    color: var(--accent-rose);
 }
 
 .input-group input,
@@ -497,7 +583,13 @@ button:hover {
     color: var(--text-ink);
     border: 1px solid var(--border-yarn);
     border-radius: 5px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.input-group input:hover,
+.input-group textarea:hover,
+.input-group select:hover {
+    border-color: var(--accent-rose);
 }
 
 .input-group input:focus,
@@ -532,6 +624,12 @@ button:hover {
     box-shadow: var(--shadow-soft);
     margin: 20px auto;
     max-width: 720px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#contact:hover {
+    border-color: var(--bg-oat);
+    box-shadow: 0 8px 20px rgba(44, 34, 30, 0.09);
 }
 
 .contact-container {
@@ -565,11 +663,25 @@ button:hover {
     justify-content: center;
     gap: 10px;
     flex-wrap: wrap;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, transform 0.25s ease;
+}
+
+.info-item:hover {
+    background-color: var(--surface-card);
+    transform: translateX(3px);
 }
 
 .info-item i {
     font-size: 1.4rem;
     color: var(--accent-rose);
+    transition: color 0.3s ease, transform 0.25s ease;
+}
+
+.info-item:hover i {
+    color: var(--accent-rose-dark);
+    transform: scale(1.1);
 }
 
 .info-item p {
@@ -577,6 +689,11 @@ button:hover {
     color: var(--text-ink);
     margin: 0;
     overflow-wrap: break-word;
+    transition: color 0.3s ease;
+}
+
+.info-item:hover p {
+    color: var(--accent-rose);
 }
 
 /* Social Media */
@@ -612,6 +729,12 @@ footer {
     text-align: center;
     border-top: 1px solid var(--border-yarn);
     font-size: 0.92rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+footer:hover {
+    background-color: var(--bg-yarn);
+    color: var(--accent-rose);
 }
 
 /* Mobile Responsiveness */
@@ -746,5 +869,20 @@ footer {
 
     .social-icons a {
         font-size: 1.3rem;
+    }
+}
+
+@media (hover: none) {
+    .navbar ul li a:hover,
+    .menu-toggler:hover,
+    .hero .btn:hover,
+    .highlight:hover,
+    .product:hover,
+    .product-detail button:hover,
+    button[type="submit"]:hover,
+    button:hover,
+    .info-item:hover,
+    .social-icons a:hover {
+        transform: none;
     }
 }
