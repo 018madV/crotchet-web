@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruffle Hat - Gati's Crafty Corner</title>
+    <title>Unisex Shirt - Gati's Crafty Corner</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-    <!-- Navigation Bar (Same as the main page) -->
+    <!-- Navigation Bar -->
     <header>
         <div class="header-container">
             <h1>GATI'S-CRAFTY<span>CORNER.</span></h1>
-            <button id="menu-toggler" class="menu-toggler">
+            <button id="menu-toggler" class="menu-toggler" aria-label="Toggle navigation menu" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-        <nav id="navbar" class="navbar">
+        <nav id="navbar" class="navbar" aria-label="Main navigation">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="index.html#about">About</a></li>
@@ -30,27 +30,22 @@
 
     <!-- Product Details Section -->
     <section class="product-details">
-        <div class="product-details-container">
+        <div class="product-details-container product-detail" data-name="Unisex shirt" data-price="2500">
             <div class="product-images">
-                <br>
-                <img src="Pictures/26.jpg" alt="Unisex shirt">
+                <img src="Pictures/26.jpg" alt="Unisex shirt" class="product-detail-image">
             </div>
             <div class="product-info">
-                <h2>Unisex shirt</h2>
+                <h2>Unisex Shirt</h2>
+                <p class="price"><strong>Ksh2500.00</strong></p>
                 <p class="description">The 'Unisex Shirt with Collar' is a versatile and stylish handmade crochet piece, designed to cater to all genders with its timeless appeal. This shirt features a classic collar and a relaxed fit, making it perfect for casual outings, semi-formal events, or even as a unique statement piece. Crafted with meticulous attention to detail, the intricate crochet pattern ensures durability while maintaining a lightweight and breathable structure, ideal for year-round wear. Its unisex design and adjustable fit make it a must-have addition to any wardrobe, offering both comfort and sophistication. Priced at Ksh2500.00, this high-quality, handcrafted shirt reflects the love and care that Gati's Crafty Corner puts into every creation. Whether you're dressing up or keeping it casual, this shirt is a perfect blend of artistry and functionality.</p>
-                <br>
-                <br>
-                <br>
-                <button class="btn add-to-cart">Add to Cart</button>
+                <button type="button" class="btn add-to-cart" data-name="Unisex shirt" data-price="2500">Add to Cart</button>
             </div>
         </div>
     </section>
-    <br>
-    <br>
-    <br>
+
     <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Gati's-crafty corner. All Rights Reserved.</p>
+        <p>&copy; 2026 Gati's-crafty corner. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
 </body>
