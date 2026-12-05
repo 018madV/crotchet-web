@@ -1,11 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
     const CART_STORAGE_KEY = "gatis_crafty_corner_cart_v1";
-    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-
-    // Navigation & Cart DOM elements
-    const menuToggler = document.getElementById("menu-toggler");
-    const navbar = document.getElementById("navbar");
-    const navLinks = navbar ? navbar.querySelectorAll("a[href^='#']") : [];
 
     const cartLink = document.getElementById("cart-link");
     const cartModal = document.getElementById("cart-modal");
@@ -14,10 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const cartTotal = document.getElementById("cart-total");
     const cartCount = document.getElementById("cart-count");
     const checkoutBtn = document.getElementById("checkout-btn");
-
-    // Custom Orders Web3Forms element
-    const customOrderForm =
-        document.querySelector("#custom-orders form") || document.querySelector("form");
 
     let cart = loadCart();
 
@@ -82,15 +72,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function addToCart(name, price) {
+    function addToCart(name, price, triggerBtn) {
         const existingItem = cart.find((item) => item.name === name);
         if (existingItem) {
             existingItem.qty += 1;
         } else {
             cart.push({ name, price, qty: 1 });
         }
+
         saveCart();
         updateCartDisplay();
+
+        if (triggerBtn) {
+            const originalText = triggerBtn.dataset.originalText || triggerBtn.textContent;
+            triggerBtn.dataset.originalText = originalText;
+            triggerBtn.textContent = "Added!";
+            clearTimeout(triggerBtn._addedTimer);
+            triggerBtn._addedTimer = setTimeout(() => {
+                triggerBtn.textContent = originalText;
+            }, 1200);
+        }
     }
 
     function openCartModal() {
@@ -106,41 +107,26 @@ document.addEventListener("DOMContentLoaded", () => {
         cartModal.style.display = "none";
     }
 
-    // Mobile Navigation Toggle
-    if (menuToggler && navbar) {
-        menuToggler.addEventListener("click", () => {
-            const isExpanded = navbar.classList.toggle("active");
-            menuToggler.setAttribute("aria-expanded", String(isExpanded));
-        });
-
-        navLinks.forEach((link) => {
-            link.addEventListener("click", () => {
-                navbar.classList.remove("active");
-                menuToggler.setAttribute("aria-expanded", "false");
-            });
-        });
-    }
-
-    // Add to Cart Buttons (supports buttons inside .product or [data-add-to-cart])
-    document.querySelectorAll(".product button, [data-add-to-cart]").forEach((button) => {
+    // Add to Cart Buttons across product cards and product detail pages
+    document.querySelectorAll(".product button, .product-detail button, .add-to-cart, [data-add-to-cart]").forEach((button) => {
         button.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
 
-            const productEl = button.closest(".product") || button;
-            const name = productEl.dataset.name;
-            const price = parseFloat(productEl.dataset.price);
+            const productEl = button.closest("[data-name][data-price]") || button;
+            const name = (button.dataset.name || productEl.dataset.name || "").trim();
+            const price = parseFloat(button.dataset.price || productEl.dataset.price);
 
             if (!name || Number.isNaN(price)) {
                 console.warn("Missing data-name or data-price on product:", productEl);
                 return;
             }
 
-            addToCart(name, price);
+            addToCart(name, price, button);
         });
     });
 
-    // Cart Modal Open / Close / Backdrop / Escape
+    // Open and close cart modal
     if (cartLink) {
         cartLink.addEventListener("click", (e) => {
             e.preventDefault();
@@ -166,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Remove Item from Cart
+    // Remove item from cart
     if (cartItemsContainer) {
         cartItemsContainer.addEventListener("click", (e) => {
             const removeBtn = e.target.closest(".remove-item");
@@ -179,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Cart Checkout Action
+    // Checkout action
     if (checkoutBtn) {
         checkoutBtn.addEventListener("click", () => {
             if (cart.length === 0) {
@@ -195,69 +181,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Web3Forms Custom Order Submission
-    if (customOrderForm) {
-        customOrderForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-
-            const formData = new FormData(customOrderForm);
-            const accessKey = (formData.get("access_key") || "").toString().trim();
-
-            if (!accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
-                alert("Web3Forms access key is missing. Please check the form configuration.");
-                return;
-            }
-
-            // Ensure a clear subject is set for Web3Forms notifications
-            if (!formData.get("subject")) {
-                formData.set("subject", "New Custom Order Request - Gati's Crafty Corner");
-            }
-
-            const submitBtn = customOrderForm.querySelector("button[type='submit']");
-            const originalBtnText = submitBtn ? submitBtn.textContent : "";
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.textContent = "Submitting...";
-            }
-
-            try {
-                const response = await fetch(WEB3FORMS_ENDPOINT, {
-                    method: "POST",
-                    body: formData
-                });
-
-                const result = await response.json();
-
-                if (response.ok && result.success) {
-                    alert("Custom order submitted successfully! We will get back to you soon.");
-                    customOrderForm.reset();
-
-                    const redirectInput = customOrderForm.querySelector("input[name='redirect']");
-                    const redirectUrl = redirectInput ? redirectInput.value.trim() : "";
-
-                    if (
-                        redirectUrl &&
-                        !redirectUrl.includes("yourwebsite.com") &&
-                        window.location.protocol !== "file:"
-                    ) {
-                        window.location.href = redirectUrl;
-                    }
-                } else {
-                    alert(result.message || "Could not submit your order. Please check your details and try again.");
-                }
-            } catch (error) {
-                console.error("Web3Forms submission error:", error);
-                alert("Network error while submitting your order. Please check your connection and try again.");
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = originalBtnText || "Submit";
-                }
-            }
-        });
-    }
-
-    // Hydrate cart counter and list on page load
+    // Hydrate cart badge and list on page load
     updateCartDisplay();
 });
