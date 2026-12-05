@@ -1,6 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
     const CART_STORAGE_KEY = "gatis_crafty_corner_cart_v1";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
+    // Navigation DOM elements
+    const menuToggler = document.getElementById("menu-toggler");
+    const navbar = document.getElementById("navbar");
+    const navLinks = navbar ? navbar.querySelectorAll("a") : [];
+
+    // Cart DOM elements
     const cartLink = document.getElementById("cart-link");
     const cartModal = document.getElementById("cart-modal");
     const closeCartBtn = document.querySelector(".close-cart");
@@ -8,6 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const cartTotal = document.getElementById("cart-total");
     const cartCount = document.getElementById("cart-count");
     const checkoutBtn = document.getElementById("checkout-btn");
+
+    // Custom Orders Web3Forms element
+    const customOrderForm =
+        document.querySelector("#custom-orders form") || document.querySelector("form");
 
     let cart = loadCart();
 
@@ -107,6 +118,22 @@ document.addEventListener("DOMContentLoaded", () => {
         cartModal.style.display = "none";
     }
 
+    // Mobile Navigation Toggle
+    if (menuToggler && navbar) {
+        menuToggler.addEventListener("click", () => {
+            const isOpen = navbar.classList.toggle("active");
+            menuToggler.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.forEach((link) => {
+            if (link.id === "cart-link") return;
+            link.addEventListener("click", () => {
+                navbar.classList.remove("active");
+                menuToggler.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
     // Add to Cart Buttons across product cards and product detail pages
     document.querySelectorAll(".product button, .product-detail button, .add-to-cart, [data-add-to-cart]").forEach((button) => {
         button.addEventListener("click", (e) => {
@@ -178,6 +205,68 @@ document.addEventListener("DOMContentLoaded", () => {
             saveCart();
             updateCartDisplay();
             closeCartModal();
+        });
+    }
+
+    // Web3Forms Custom Order Submission
+    if (customOrderForm) {
+        customOrderForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(customOrderForm);
+            const accessKey = (formData.get("access_key") || "").toString().trim();
+
+            if (!accessKey || accessKey === "YOUR_ACCESS_KEY_HERE") {
+                alert("Web3Forms access key is missing. Please check the form configuration.");
+                return;
+            }
+
+            if (!formData.get("subject")) {
+                formData.set("subject", "New Custom Order Request - Gati's Crafty Corner");
+            }
+
+            const submitBtn = customOrderForm.querySelector("button[type='submit']");
+            const originalBtnText = submitBtn ? submitBtn.textContent : "";
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Submitting...";
+            }
+
+            try {
+                const response = await fetch(WEB3FORMS_ENDPOINT, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    alert("Custom order submitted successfully! We will get back to you soon.");
+                    customOrderForm.reset();
+
+                    const redirectInput = customOrderForm.querySelector("input[name='redirect']");
+                    const redirectUrl = redirectInput ? redirectInput.value.trim() : "";
+
+                    if (
+                        redirectUrl &&
+                        !redirectUrl.includes("yourwebsite.com") &&
+                        window.location.protocol !== "file:"
+                    ) {
+                        window.location.href = redirectUrl;
+                    }
+                } else {
+                    alert(result.message || "Could not submit your order. Please check your details and try again.");
+                }
+            } catch (error) {
+                console.error("Web3Forms submission error:", error);
+                alert("Network error while submitting your order. Please check your connection and try again.");
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText || "Submit";
+                }
+            }
         });
     }
 
